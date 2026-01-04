@@ -1,26 +1,34 @@
 /*
-Задача #1. Преобразование потока строк в строку
-Задача состоит в том, чтобы метод getStringFromStream(Stream<String>) превращал входящий поток строк стримов в строку, слова в которой нужно разделить пробелом. Порядок слов в строке должен быть равен порядку слов в потоке.
+Задача #2. Замена for на forEach
+Перед вами готовый к использованию метод printList(ArrayList<Integer>), который  все элементы списка по порядку выводит в консоль.
 
-Подсказка: Для реализации можно использовать метод collect() у  Stream<String>. В качестве параметра нужно передать коллектор (объект типа Collector<String>). Коллектор можно получить, вызвав метод joining() у класса Collectors.
+Сейчас метод реализован с использованием оператора for.
 
-public static String getStringFromStream(Stream<String> stringStream) {
-        //напишите тут ваш код
-        return "";
-}
+Задача: переписать реализацию метода printList(ArrayList<Integer>), используя метод списка forEach(), принимающий лямбда-выражение. Логика работы метода остается той же.
+
+Подсказка: нужно использовать лямбда-выражение, передавая его в метод forEach().
+
+public static void printList(ArrayList<Integer> list) {
+        for (int i = 0; i < list.size(); i++) {
+            System.out.println(list.get(i));
+        }
+    }
  */
 
-import java.util.stream.Collectors;
-import java.util.stream.Stream;
+import java.util.ArrayList;
 
 public class Main {
 
-    public static void main(String[] args) {
-        Stream<String> test = Stream.of("Stream1", "Stream2");
-        System.out.println(getStringFromStream(test));
+    public static void printList(ArrayList<Integer> list) {
+        list.forEach(element -> System.out.println(element));
     }
 
-    public static String getStringFromStream(Stream<String> stringStream) {
-        return stringStream.collect(Collectors.joining(" "));
+    public static void main(String[] args) {
+        ArrayList<Integer> numbers = new ArrayList<>();
+        numbers.add(11);
+        numbers.add(25);
+        numbers.add(35);
+
+        printList(numbers);
     }
 }
